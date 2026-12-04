@@ -78,7 +78,11 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
   transform: translateY(-2px);
 }
 
-/* DRAWING SLOTS */
+.hidden {
+  display: none !important;
+}
+
+/* DRAWING SLOTS & TRANSPARENT IMAGE BLENDING */
 .drawing-slot, .pot-display {
   margin: 16px 0;
 }
@@ -88,6 +92,10 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
   height: 160px;
   object-fit: contain;
   border-radius: 12px;
+}
+
+.hero-img, .pot-img, .ing-card img, .crop-btn img, .kamalig-drop img {
+  mix-blend-mode: multiply;
 }
 
 /* GAME 1: COOKING */
@@ -100,17 +108,21 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
 }
 
 .ing-card {
-  background: #f7fafc;
-  border: 2px solid #edf2f7;
-  border-radius: 12px;
-  padding: 10px;
+  background: transparent;
+  border: none;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
+  transition: transform 0.15s ease;
 }
 
-.ing-card img { width: 50px; height: 50px; object-fit: contain; margin-bottom: 6px; }
+.ing-card:hover {
+  transform: scale(1.05);
+}
+
+.ing-card img { width: 64px; height: 64px; object-fit: contain; margin-bottom: 6px; }
 .ing-card span { font-size: 13px; font-weight: 600; color: #2d3748; }
 
 .pot-badge-list {
@@ -140,14 +152,18 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
 }
 
 .crop-btn {
-  background: #f4ebd9;
-  border: 2px dashed #b794f4;
-  border-radius: 16px;
-  padding: 16px;
+  background: transparent;
+  border: none;
+  padding: 8px;
   cursor: pointer;
+  transition: transform 0.15s ease;
 }
 
-.crop-btn img { width: 60px; height: 60px; object-fit: contain; }
+.crop-btn:hover {
+  transform: scale(1.05);
+}
+
+.crop-btn img { width: 80px; height: 80px; object-fit: contain; }
 
 /* GAME 3: ARCHIVES */
 .archive-cards {
@@ -170,9 +186,8 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
 }
 
 .kamalig-drop {
-  background: #fefcbf;
-  border: 2px solid #ecc94b;
-  border-radius: 12px;
+  background: transparent;
+  border: none;
   padding: 12px;
   width: 100%;
 }
