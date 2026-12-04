@@ -1,0 +1,225 @@
+/* RESET & BASE STYLES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: #f5f0eb;
+  color: #2d3748;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 480px;
+}
+
+/* SINGLE ACTION SCREEN CARD */
+.screen {
+  display: none; /* Hide inactive screens */
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+}
+
+.screen.active {
+  display: flex; /* Show active screen */
+}
+
+.badge {
+  background: #e6f4ea;
+  color: #137333;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+h1 { font-size: 28px; color: #1b4332; margin-bottom: 6px; }
+h2 { font-size: 22px; color: #2d6a4f; margin-bottom: 10px; }
+p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
+.subtitle { font-size: 16px; color: #718096; margin-bottom: 20px; }
+
+/* BUTTONS */
+.btn-primary {
+  background: #2d6a4f;
+  color: #ffffff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 16px;
+  transition: transform 0.1s, background 0.2s;
+}
+
+.btn-primary:hover { background: #1b4332; transform: translateY(-2px); }
+.hidden { display: none !important; }
+
+/* DRAWING SLOTS */
+.drawing-slot, .pot-display {
+  margin: 16px 0;
+}
+
+.hero-img, .pot-img {
+  max-width: 160px;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* GAME 1: COOKING */
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.ing-card {
+  background: #f7fafc;
+  border: 2px solid #edf2f7;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ing-card img { width: 50px; height: 50px; object-fit: contain; margin-bottom: 6px; }
+.ing-card span { font-size: 13px; font-weight: 600; color: #2d3748; }
+
+.pot-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.tag-badge {
+  background: #d8f3dc;
+  color: #1b4332;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* GAME 2: FARMING */
+.farm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  margin: 16px 0;
+}
+
+.crop-btn {
+  background: #f4ebd9;
+  border: 2px dashed #b794f4;
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+}
+
+.crop-btn img { width: 60px; height: 60px; object-fit: contain; }
+
+/* GAME 3: ARCHIVES */
+.archive-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.archive-btn {
+  background: #edf2f7;
+  border: 1px solid #cbd5e0;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.kamalig-drop {
+  background: #fefcbf;
+  border: 2px solid #ecc94b;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+}
+
+/* GAME 4: FORM INPUTS */
+.form-group {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #4a5568;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+/* CUTSCENE ANIMATION */
+.cutscene-container { padding: 40px 0; }
+.flying-anim { font-size: 56px; margin-bottom: 20px; animation: fly 2.5s infinite ease-in-out; }
+
+@keyframes fly {
+  0% { transform: translateX(-100px) translateY(10px); }
+  50% { transform: translateX(0px) translateY(-15px); }
+  100% { transform: translateX(100px) translateY(10px); }
+}
+
+/* SUMMARY SCREEN */
+.summary-list {
+  width: 100%;
+  max-height: 250px;
+  overflow-y: auto;
+  text-align: left;
+  margin: 12px 0;
+}
+
+.summary-card {
+  background: #f7fafc;
+  border-left: 4px solid #2d6a4f;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+.summary-card strong { color: #1b4332; font-size: 14px; }
+.summary-card p { font-size: 13px; margin: 4px 0 0 0; font-style: italic; color: #4a5568; }
