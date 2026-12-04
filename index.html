@@ -17,12 +17,14 @@
       <h1>Camalig Pinangat</h1>
       <p class="subtitle">An Interactive Game and Presentation</p>
       
-      <!-- DRAWING PLACEHOLDER: Main Cover Art -->
+      <!-- MAIN COVER ART -->
       <div class="drawing-slot">
-        <img src="images/palayok.png" alt="Palayok Pot" class="hero-img" onerror="this.src='[suspicious link removed]'">
+        <img src="images/package.png" alt="Pinangat Parcel" class="hero-img">
       </div>
 
-      <button class="btn-primary" onclick="nextScreen('screen-game1')">Start Journey &rarr;</button>
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="nextScreen('screen-game1')">Start Journey &rarr;</button>
+      </div>
     </section>
 
     <!-- 2. GAME 1: COOKING GAME -->
@@ -30,33 +32,35 @@
       <h2>Game 1: Pack the Palayok</h2>
       <p>Tap the 4 key ingredients to pack them inside the clay pot!</p>
 
-      <!-- DRAWING PLACEHOLDER: Clay Pot -->
+      <!-- CLAY POT -->
       <div class="pot-display">
-        <img src="images/palayok.png" alt="Clay Pot" class="pot-img" onerror="this.src='[suspicious link removed]'">
+        <img src="images/palayok.png" alt="Clay Pot" class="pot-img">
         <div id="pot-contents" class="pot-badge-list"></div>
       </div>
 
-      <!-- DRAWING PLACEHOLDERS: Ingredients -->
+      <!-- INGREDIENTS (Matched to exact .jpg / .png filenames) -->
       <div class="ingredient-grid">
         <button class="ing-card" onclick="addIngredient('Natong Leaves', 'natong')">
-          <img src="images/natong.png" alt="Natong" onerror="this.src='[suspicious link removed]'">
+          <img src="images/natong.jpg" alt="Natong">
           <span>Natong (Taro)</span>
         </button>
         <button class="ing-card" onclick="addIngredient('Fresh Gata', 'gata')">
-          <img src="images/gata.png" alt="Gata" onerror="this.src='[suspicious link removed]'">
+          <img src="images/gata.jpg" alt="Gata">
           <span>Fresh Gata</span>
         </button>
         <button class="ing-card" onclick="addIngredient('Sili Chilies', 'sili')">
-          <img src="images/sili.png" alt="Sili" onerror="this.src='[suspicious link removed]'">
+          <img src="images/sili.jpg" alt="Sili">
           <span>Sili</span>
         </button>
         <button class="ing-card" onclick="addIngredient('Boyod Shrimp', 'boyod')">
-          <img src="images/boyod.png" alt="Boyod" onerror="this.src='[suspicious link removed]'">
+          <img src="images/boyod.png" alt="Boyod">
           <span>Boyod Shrimp</span>
         </button>
       </div>
 
-      <button id="btn-cook-next" class="btn-primary hidden" onclick="nextScreen('screen-context1')">Dish Prepared! View History &rarr;</button>
+      <div class="btn-wrapper">
+        <button id="btn-cook-next" class="btn-primary hidden" onclick="nextScreen('screen-context1')">Dish Prepared! View History &rarr;</button>
+      </div>
     </section>
 
     <!-- 3. CONTEXT 1 -->
@@ -64,7 +68,9 @@
       <span class="badge">Culinary Heritage</span>
       <h2>The Secrets of Pinangat</h2>
       <p>Camalig pinangat relies on broad taro leaves (<em>natong</em>) double-wrapped and tied with coconut fronds, slow-simmered in rich <em>gata</em> over low embers to lock in flavor.</p>
-      <button class="btn-primary" onclick="nextScreen('screen-game2')">Play History Game 1 &rarr;</button>
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="nextScreen('screen-game2')">Play History Game 1 &rarr;</button>
+      </div>
     </section>
 
     <!-- 4. GAME 2: PLANTING & HARVESTING GAME -->
@@ -74,21 +80,23 @@
 
       <div class="farm-grid">
         <button class="crop-btn" onclick="harvestCrop(this, true)">
-          <img src="images/linsa.png" alt="Linsa Plant" onerror="this.src='[suspicious link removed]'">
+          <img src="images/linsa.png" alt="Linsa Plant">
         </button>
         <button class="crop-btn" onclick="harvestCrop(this, false)">
-          <img src="images/opon.png" alt="Wild Boar" onerror="this.src='[suspicious link removed]'">
+          <img src="images/opon.png" alt="Wild Boar">
         </button>
         <button class="crop-btn" onclick="harvestCrop(this, true)">
-          <img src="images/linsa.png" alt="Linsa Plant" onerror="this.src='[suspicious link removed]'">
+          <img src="images/linsa.png" alt="Linsa Plant">
         </button>
         <button class="crop-btn" onclick="harvestCrop(this, true)">
-          <img src="images/linsa.png" alt="Linsa Plant" onerror="this.src='[suspicious link removed]'">
+          <img src="images/linsa.png" alt="Linsa Plant">
         </button>
       </div>
 
       <p id="farm-status">Harvested: 0 / 3</p>
-      <button id="btn-farm-next" class="btn-primary hidden" onclick="nextScreen('screen-context2')">Harvest Complete! &rarr;</button>
+      <div class="btn-wrapper">
+        <button id="btn-farm-next" class="btn-primary hidden" onclick="nextScreen('screen-context2')">Harvest Complete! &rarr;</button>
+      </div>
     </section>
 
     <!-- 5. CONTEXT 2 -->
@@ -96,7 +104,9 @@
       <span class="badge">Pre-Colonial History</span>
       <h2>Pre-Colonial Bicol & Mount Mayon</h2>
       <p>Long before colonial rule, early Bicolanos cultivated root crops like <em>linsa</em> in fertile volcanic ash. Archaeological finds in Hoyop-Hoyopan Cave (200 B.C.–900 A.D.) and the epic <em>Ibalong</em> highlight Bicol's deep agricultural roots.</p>
-      <button class="btn-primary" onclick="nextScreen('screen-game3')">Play Archives Game &rarr;</button>
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="nextScreen('screen-game3')">Play Archives Game &rarr;</button>
+      </div>
     </section>
 
     <!-- 6. GAME 3: ARCHIVES SORTING GAME -->
@@ -117,19 +127,23 @@
       </div>
 
       <div id="kamalig-box" class="kamalig-drop">
-        <img src="images/kamalig.png" alt="Kamalig Storehouse" onerror="this.src='[suspicious link removed]'">
+        <img src="images/kamalig.jpg" alt="Kamalig Storehouse" class="pot-img">
         <div id="sorted-list"></div>
       </div>
 
-      <button id="btn-archive-next" class="btn-primary hidden" onclick="nextScreen('screen-context3')">Archives Saved! &rarr;</button>
+      <div class="btn-wrapper">
+        <button id="btn-archive-next" class="btn-primary hidden" onclick="nextScreen('screen-context3')">Archives Saved! &rarr;</button>
+      </div>
     </section>
 
     <!-- 7. CONTEXT 3 -->
     <section id="screen-context3" class="screen">
       <span class="badge">Historical Records</span>
       <h2>Origin of the Name "Kamalig"</h2>
-      <p>Spanish explorers in 1569 named the town <em>Camalig</em> after the thatched bamboo grain storehouses (*kamalig*). By 1609, Fray Marcos de Lisboa recorded the root word <em>pagnat</em> (*pangat*) defined as slow-simmering ingredients.</p>
-      <button class="btn-primary" onclick="nextScreen('screen-ship')">Send Package Game &rarr;</button>
+      <p>Spanish explorers in 1569 named the town <em>Camalig</em> after the thatched bamboo grain storehouses (<em>kamalig</em>). By 1609, Fray Marcos de Lisboa recorded the root word <em>pagnat</em> (<em>pangat</em>) defined as slow-simmering ingredients.</p>
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="nextScreen('screen-ship')">Send Package Game &rarr;</button>
+      </div>
     </section>
 
     <!-- 8. GAME 4: GLOBAL SHIPPING GAME -->
@@ -155,7 +169,9 @@
         <textarea id="package-msg" class="input-field" rows="3" placeholder="Write a heartwarming message to go with the package..."></textarea>
       </div>
 
-      <button class="btn-primary" onclick="triggerDelivery()">Ship Package &rarr;</button>
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="triggerDelivery()">Ship Package &rarr;</button>
+      </div>
     </section>
 
     <!-- 9. DELIVERY CUTSCENE -->
@@ -175,7 +191,9 @@
 
       <div id="summary-grid" class="summary-list"></div>
 
-      <button class="btn-primary" onclick="resetApp()">Start Over</button>
+      <div class="btn-wrapper">
+        <button class="btn-primary" onclick="resetApp()">Start Over</button>
+      </div>
     </section>
 
   </main>
