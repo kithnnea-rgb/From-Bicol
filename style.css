@@ -55,6 +55,11 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
 .subtitle { font-size: 16px; color: #718096; margin-bottom: 20px; }
 
 /* BUTTONS */
+.btn-wrapper {
+  width: 100%;
+  margin-top: 16px;
+}
+
 .btn-primary {
   background: #2d6a4f;
   color: #ffffff;
@@ -65,12 +70,13 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
   border-radius: 12px;
   cursor: pointer;
   width: 100%;
-  margin-top: 16px;
   transition: transform 0.1s, background 0.2s;
 }
 
-.btn-primary:hover { background: #1b4332; transform: translateY(-2px); }
-.hidden { display: none !important; }
+.btn-wrapper:hover .btn-primary {
+  background: #1b4332;
+  transform: translateY(-2px);
+}
 
 /* DRAWING SLOTS */
 .drawing-slot, .pot-display {
@@ -78,8 +84,9 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
 }
 
 .hero-img, .pot-img {
-  max-width: 160px;
-  height: auto;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
   border-radius: 12px;
 }
 
