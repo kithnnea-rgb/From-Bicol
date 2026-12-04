@@ -94,8 +94,10 @@ p { font-size: 15px; color: #4a5568; line-height: 1.5; margin-bottom: 16px; }
   border-radius: 12px;
 }
 
+/* OPTION 1: STRIP OFF-WHITE BACKGROUNDS */
 .hero-img, .pot-img, .ing-card img, .crop-btn img, .kamalig-drop img {
   mix-blend-mode: multiply;
+  filter: brightness(1.08) contrast(1.12);
 }
 
 /* GAME 1: COOKING */
